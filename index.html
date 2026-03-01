@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Room Measure AR (Quest) — WebXR</title>
+  <style>
+    html,body{margin:0;height:100%;background:#000;font-family:system-ui,Segoe UI,Arial}
+    #ui{position:fixed;inset:0;pointer-events:none}
+    #panel{position:fixed;left:12px;top:12px;right:12px;max-width:820px;
+      background:rgba(0,0,0,.70);color:#fff;border:1px solid rgba(255,255,255,.18);
+      border-radius:12px;padding:12px 14px;backdrop-filter: blur(6px); pointer-events:auto}
+    #title{font-weight:800;font-size:16px}
+    #step{margin-top:6px;line-height:1.35}
+    #out{margin-top:8px;white-space:pre-line;line-height:1.35}
+    #btnRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    button{pointer-events:auto;cursor:pointer;border:0;border-radius:10px;padding:10px 12px;
+      font-weight:800}
+    #reticle{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+      width:18px;height:18px;border:2px solid rgba(0,255,255,.9);border-radius:999px;
+      box-shadow:0 0 18px rgba(0,255,255,.55);opacity:.0;pointer-events:none}
+    #reticle:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+      width:2px;height:2px;background:rgba(0,255,255,.95);border-radius:999px}
+    #hint{opacity:.85;font-size:13px;margin-top:8px}
+    #warn{color:#ffb3b3;margin-top:6px;font-size:13px;line-height:1.35}
+    canvas{display:block;width:100%;height:100%}
+    a{color:#9ad1ff}
+  </style>
+</head>
+<body>
+  <canvas id="gl"></canvas>
+
+  <div id="ui">
+    <div id="panel">
+      <div id="title">Room Measure AR (Quest 3/3S) — WebXR</div>
+      <div id="step"></div>
+      <div id="out"></div>
+      <div id="btnRow">
+        <button id="start">▶ Запустить AR</button>
+        <button id="mark" disabled>● Отметить точку (триггер)</button>
+        <button id="reset" disabled>↻ Сброс</button>
+      </div>
+      <div id="hint">Цель: отметить 6 точек (левая стена, правая, передняя, задняя, пол, потолок). Потом покажем Width/Length/Height/Diagonal.</div>
+      <div id="warn">Важно: WebXR работает только на <b>https</b> или <b>http://localhost</b>.
+      Открой через <b>START_SERVER.bat</b> и зайди в браузере Quest по адресу <b>http://&lt;IP_ПК&gt;:8000</b>.</div>
+    </div>
+    <div id="reticle"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
